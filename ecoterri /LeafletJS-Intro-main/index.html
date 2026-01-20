@@ -3,19 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeafletJS Intro</title>
-
+    <title>EcoTerri</title>
+    
     <link rel="stylesheet" href="css/leaflet.css">
     <link rel="stylesheet" href="css/MarkerCluster.css">
     <link rel="stylesheet" href="css/MarkerCluster.Default.css">
+    <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#accueil" class="logo">
+                <div class="logo-text">Eco<span>Terri</span></div>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#map">Map</a></li>
+                <li><a href="#credits">Crédits</a></li>
+            </ul>
+
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <span id="menu-icon">☰</span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <ul>
+                <li><a href="#accueil" onclick="toggleMenu()">Accueil</a></li>
+                <li><a href="#map" onclick="toggleMenu()">Map</a></li>
+                <li><a href="#credits" onclick="toggleMenu()">Crédits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="accueil">
+        <h1>Bienvenue sur EcoTerri</h1>
+        <p>Plateforme de visualisation des actions environnementales des communes françaises</p>
+    </section>
+
+    <section id="map">
+        <h1>Carte des communes</h1>
+        <div id="carte"></div>
+    </section>
+
+    <section id="credits">
+        <h1>Crédits</h1>
+        <p>Développé par :</p>
+        <ul>
+            <li>Theo MERAH </li>
+            <li>Théo GARDE</li>
+            <li>Evanne KETTERING</li>
+            <li>Timéo COLINO</li>
+            <li>Théo MAYER</li>
+        </ul>
+    </section>
 
     <script src="js/leaflet.js" defer></script>
     <script src="js/leaflet.markercluster.js" defer></script>
     <script src="js/scripts.js" defer></script>
-</head>
-<body>
-    <h1>Titre</h1>
-    <div id="map"></div>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            mobileMenu.classList.toggle('active');
+            menuIcon.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+        }
+    </script>
 </body>
 </html>
+
+j
