@@ -108,6 +108,8 @@ font-size: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+
+
 #credits {
     background-color: #f9fafb;
     text-align: center;
@@ -190,4 +192,12 @@ html {
     transform: scale(1.1, 1.1);
     transition: 1s ease-in-out;
     background-color: #16a34a;
+}
+.logo1{
+    font-size: 2rem;
+    color: #111827;
+}
+
+.logo1 span {
+    color:#16a34a;
 }
