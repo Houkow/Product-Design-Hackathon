@@ -92,12 +92,10 @@ function chargerInfoApi(ville) {
     // utilisation
     villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
       .then(result => {
-        console.log(
-          result
+        const cyclableMessage = result
             ? "La ville a une piste cyclable."
-            : "Pas de piste cyclable trouvée."
-        );
-      });
+            : "Pas de piste cyclable trouvée.";
+    
 
    
 
@@ -122,9 +120,11 @@ function chargerInfoApi(ville) {
                 </div>
             </div>
             <p class="description">${info.description}</p>
+            <p class="cyclable">${cyclableMessage}</p>
         </div>
         
     `;
+      });
 
 
     

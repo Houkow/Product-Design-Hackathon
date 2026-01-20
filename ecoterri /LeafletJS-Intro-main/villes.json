@@ -122,7 +122,11 @@
     "COLMAR": {"lat": 48.0779, "lon": 7.3581, "code_commune": "68066", "description": "Colmar est une commune française du Haut-Rhin, capitale des vins d'Alsace.", "image": "default.webp"},
     "RIBEAUVILLE": {"lat": 48.1953, "lon": 7.3191, "code_commune": "68269", "description": "Ribeauvillé est une commune française du Haut-Rhin, célèbre pour ses vignobles.", "image": "default.webp"},
     "LABAROCHE":{"lat":48.1106,"lon":7.1933,"code_commune":"68171","description":"Labaroche est une commune française du Haut-Rhin, située dans le massif des Vosges.","image":"default.webp"},
-    "ZELLENBERG":{"lat":48.1662,"lon":7.3006,"code_commune":"68385","description":"Zellenberg est une commune française du Haut-Rhin, située sur la route des vins d’Alsace.","image":"default.webp"}
+    "ZELLENBERG":{"lat":48.1662,"lon":7.3006,"code_commune":"68385","description":"Zellenberg est une commune française du Haut-Rhin, située sur la route des vins d’Alsace.","image":"default.webp"},
+    "MULHAUSEN":{"lat":48.882434,"lon":7.551306,"code_commune":"67307","description":"Mulhausen est une commune française du Bas-Rhin, située en région Grand Est.","image":"default.webp"}
 
+
+
+    
 
 }
