@@ -75,7 +75,6 @@ function chargerInfoApi(ville) {
     panel.innerHTML = `
         <div class="panel-header">
             <h2>${ville}</h2>
-            <button class="close-btn" onclick="fermerPanel()">&times;</button>
         </div>
         <div class="panel-content">
             <div alt="${ville}">
@@ -97,6 +96,8 @@ function chargerInfoApi(ville) {
         </div>
     `;
     
-    
+     map.flyTo([info.lat, info.lon], 12, {
+        duration: 1.5
+    });
 
 }
