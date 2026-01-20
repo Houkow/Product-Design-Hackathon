@@ -69,6 +69,14 @@ section {
     align-items: center;
     text-align: center;
 }
+#accueil h2 {
+font-size: 2rem;
+    color: #16a34a;
+    margin-bottom: 1rem;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
 
 #accueil h1 {
     font-size: 3rem;
