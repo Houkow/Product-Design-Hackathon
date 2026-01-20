@@ -25,7 +25,7 @@ fetch("villes.json")
             
             // On charge l'icône du marqueur
             let icone = L.icon({
-                iconUrl: "/images/pin.png",
+                iconUrl: "../images/pin.png",
                 iconSize: [25,41],
                 iconAnchor: [12.5, 41],
                 popupAnchor: [0, -41]
@@ -41,6 +41,7 @@ fetch("villes.json")
                             <div>
                                 <h2>${ville}</h2>
                                 <p>${contenu.description}</p>
+                                <button class="btn-info" onclick="chargerInfoApi('${ville}')">Voir qualité de l'eau</button>
                             </div>
                         </div>`;
 
@@ -57,3 +58,74 @@ fetch("villes.json")
         map.fitBounds(limites);
     });
 
+// Fonction pour charger les données de l'API
+function chargerInfoApi(commune) {
+    const infoPanel = document.getElementById("info-panel");
+    const resultatsDiv = document.getElementById("resultats");
+    
+    // Afficher le panneau
+    infoPanel.classList.remove("hidden");
+    resultatsDiv.innerHTML = "<p class='loading'>Chargement des données...</p>";
+
+    fetch(`https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis?commune_nom=${encodeURIComponent(commune)}&size=100`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.data && data.data.length > 0) {
+                afficherResultats(data.data, commune);
+            } else {
+                resultatsDiv.innerHTML = `<div class='no-data'><p>Aucune donnée disponible pour ${commune}</p></div>`;
+            }
+        })
+        .catch(error => {
+            console.error("Erreur API :", error);
+            resultatsDiv.innerHTML = `<div class='error'><p>Erreur lors du chargement des données</p></div>`;
+        });
+}
+
+function afficherResultats(resultats, commune) {
+    const div = document.getElementById("resultats");
+    div.innerHTML = `<div class='results-header'>
+                        <h2>Qualité de l'eau - ${commune}</h2>
+                        <p class='result-count'>${resultats.length} paramètre(s) analysé(s)</p>
+                     </div>`;
+
+    // Grouper par paramètre
+    const parGroupe = {};
+    resultats.forEach(r => {
+        if (!parGroupe[r.libelle_parametre]) {
+            parGroupe[r.libelle_parametre] = [];
+        }
+        parGroupe[r.libelle_parametre].push(r);
+    });
+
+    // Afficher les résultats groupés
+    Object.entries(parGroupe).forEach(([parametre, donnees]) => {
+        const resultDiv = document.createElement("div");
+        resultDiv.className = "result-item";
+        
+        let html = `<h3>${parametre}</h3>`;
+        donnees.forEach(d => {
+            const valeur = d.resultat_numerique || 'N/A';
+            const unite = d.unite_parametre || '';
+            const date = new Date(d.date_analyse).toLocaleDateString('fr-FR');
+            
+            html += `<div class='data-row'>
+                        <span class='label'>Résultat:</span> <span class='value'>${valeur} ${unite}</span>
+                        <span class='date'>${date}</span>
+                    </div>`;
+        });
+        
+        resultDiv.innerHTML = html;
+        div.appendChild(resultDiv);
+    });
+}
+
+// Fermer le panneau d'informations
+document.addEventListener("DOMContentLoaded", () => {
+    const closeBtn = document.getElementById("close-btn");
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+            document.getElementById("info-panel").classList.add("hidden");
+        });
+    }
+});
