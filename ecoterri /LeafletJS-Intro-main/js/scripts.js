@@ -22,7 +22,7 @@ fetch("villes.json")
             
             let icone = L.icon({
                 iconUrl: "./js/image/gps.png",
-                iconSize: [25,41],
+                iconSize: [48,48],
                 iconAnchor: [12.5, 41],
                 popupAnchor: [0, -41]
             });
