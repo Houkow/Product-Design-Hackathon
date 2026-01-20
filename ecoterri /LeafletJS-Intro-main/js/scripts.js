@@ -11,7 +11,6 @@ let map = L.map("map", {
 L.tileLayer("https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", {
     minZoom: 1,
     maxZoom: 20,
-    attribution: 'données © <a href="//osm.org/copyright">OpenStreetMap</a>/ODbL - rendu <a href="//openstreetmap.fr">OSM France</a>'
 }).addTo(map);
 
 fetch("villes.json")
@@ -36,7 +35,7 @@ fetch("villes.json")
                             <div>
                                 <h2>${ville}</h2>
                                 <p>${contenu.description}</p>
-                                <button class="btn-info" onclick="chargerInfoApi('${ville}')">Voir qualité de l'eau</button>
+                                <button class="btn-info" onclick="chargerInfoApi('${ville}')">voir information sur la ville</button>
                             </div>
                         </div>`;
 
@@ -51,69 +50,53 @@ fetch("villes.json")
         map.fitBounds(limites);
     });
 
-function chargerInfoApi(commune) {
-    const infoPanel = document.getElementById("info-panel");
-    const resultatsDiv = document.getElementById("resultats");
+window.villesData = null;
+
+fetch("villes.json")
+    .then(data => data.json())
+    .then(villes => {
+        window.villesData = villes; 
+        
+    });
+
+
+function chargerInfoApi(ville) {
+    const info = window.villesData[ville];
     
-    infoPanel.classList.remove("hidden");
-    resultatsDiv.innerHTML = "<p class='loading'>Chargement des données...</p>";
-
-    fetch(`https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis?commune_nom=${encodeURIComponent(commune)}&size=100`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.data && data.data.length > 0) {
-                afficherResultats(data.data, commune);
-            } else {
-                resultatsDiv.innerHTML = `<div class='no-data'><p>Aucune donnée disponible pour ${commune}</p></div>`;
-            }
-        })
-        .catch(error => {
-            console.error("Erreur API :", error);
-            resultatsDiv.innerHTML = `<div class='error'><p>Erreur lors du chargement des données</p></div>`;
-        });
-}
-
-function afficherResultats(resultats, commune) {
-    const div = document.getElementById("resultats");
-    div.innerHTML = `<div class='results-header'>
-                        <h2>Qualité de l'eau - ${commune}</h2>
-                        <p class='result-count'>${resultats.length} paramètre(s) analysé(s)</p>
-                     </div>`;
-
-    const parGroupe = {};
-    resultats.forEach(r => {
-        if (!parGroupe[r.libelle_parametre]) {
-            parGroupe[r.libelle_parametre] = [];
-        }
-        parGroupe[r.libelle_parametre].push(r);
-    });
-
-    Object.entries(parGroupe).forEach(([parametre, donnees]) => {
-        const resultDiv = document.createElement("div");
-        resultDiv.className = "result-item";
-        
-        let html = `<h3>${parametre}</h3>`;
-        donnees.forEach(d => {
-            const valeur = d.resultat_numerique || 'N/A';
-            const unite = d.unite_parametre || '';
-            const date = new Date(d.date_analyse).toLocaleDateString('fr-FR');
-            
-            html += `<div class='data-row'>
-                        <span class='label'>Résultat:</span> <span class='value'>${valeur} ${unite}</span>
-                        <span class='date'>${date}</span>
-                    </div>`;
-        });
-        
-        resultDiv.innerHTML = html;
-        div.appendChild(resultDiv);
-    });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const closeBtn = document.getElementById("close-btn");
-    if (closeBtn) {
-        closeBtn.addEventListener("click", () => {
-            document.getElementById("info-panel").classList.add("hidden");
-        });
+    let panel = document.getElementById('ville-panel');
+    if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'ville-panel';
+        panel.className = 'ville-panel';
+        document.body.appendChild(panel);
     }
-});
+    
+
+    panel.innerHTML = `
+        <div class="panel-header">
+            <h2>${ville}</h2>
+            <button class="close-btn" onclick="fermerPanel()">&times;</button>
+        </div>
+        <div class="panel-content">
+            <div alt="${ville}">
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Code commune:</strong>
+                    <span>${info.code_commune}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Latitude:</strong>
+                    <span>${info.lat}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Longitude:</strong>
+                    <span>${info.lon}</span>
+                </div>
+            </div>
+            <p class="description">${info.description}</p>
+        </div>
+    `;
+    
+    
+
+}
