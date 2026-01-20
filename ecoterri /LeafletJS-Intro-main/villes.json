@@ -120,5 +120,9 @@
     "COMPIEGNE": {"lat": 49.4177, "lon": 2.8260, "code_commune": "60159", "description": "Compiègne est une commune française de l'Oise.", "image": "default.webp"},
     "WATTRELOS": {"lat": 50.7019, "lon": 3.2119, "code_commune": "59650", "description": "Wattrelos est une commune française du Nord.", "image": "default.webp"},
     "COLMAR": {"lat": 48.0779, "lon": 7.3581, "code_commune": "68066", "description": "Colmar est une commune française du Haut-Rhin, capitale des vins d'Alsace.", "image": "default.webp"},
-    "RIBEAUVILLE": {"lat": 48.1953, "lon": 7.3191, "code_commune": "68269", "description": "Ribeauvillé est une commune française du Haut-Rhin, célèbre pour ses vignobles.", "image": "default.webp"}
+    "RIBEAUVILLE": {"lat": 48.1953, "lon": 7.3191, "code_commune": "68269", "description": "Ribeauvillé est une commune française du Haut-Rhin, célèbre pour ses vignobles.", "image": "default.webp"},
+    "LABAROCHE":{"lat":48.1106,"lon":7.1933,"code_commune":"68171","description":"Labaroche est une commune française du Haut-Rhin, située dans le massif des Vosges.","image":"default.webp"},
+    "ZELLENBERG":{"lat":48.1662,"lon":7.3006,"code_commune":"68385","description":"Zellenberg est une commune française du Haut-Rhin, située sur la route des vins d’Alsace.","image":"default.webp"}
+
+
 }

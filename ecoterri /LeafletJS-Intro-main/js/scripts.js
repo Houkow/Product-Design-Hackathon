@@ -59,6 +59,24 @@ fetch("villes.json")
         
     });
 
+async function villeAPisteCyclable(url, codeInsee) {
+  const res = await fetch(url);
+  const data = await res.json();
+
+  for (const feature of data.features) {
+    const props = feature.properties;
+
+    if (
+      props.code_com_d === codeInsee ||
+      props.code_com_g === codeInsee
+    ) {
+      if (props.ame_d !== "AUTRE" || props.ame_g !== "AUTRE") {
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
 function chargerInfoApi(ville) {
     const info = window.villesData[ville];
@@ -70,7 +88,18 @@ function chargerInfoApi(ville) {
         panel.className = 'ville-panel';
         document.body.appendChild(panel);
     }
-    
+
+    // utilisation
+    villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
+      .then(result => {
+        console.log(
+          result
+            ? "La ville a une piste cyclable."
+            : "Pas de piste cyclable trouvée."
+        );
+      });
+
+   
 
     panel.innerHTML = `
         <div class="panel-header">
@@ -94,10 +123,15 @@ function chargerInfoApi(ville) {
             </div>
             <p class="description">${info.description}</p>
         </div>
+        
     `;
+
+
+    
     
      map.flyTo([info.lat, info.lon], 12, {
         duration: 1.5
+        
     });
 
 }
