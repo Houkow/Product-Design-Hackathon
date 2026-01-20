@@ -1,4 +1,3 @@
-// On déclare les coordonnées de Paris
 let lat = 48.852969;
 let lon = 2.349903;
 let limites = [];
@@ -15,15 +14,12 @@ L.tileLayer("https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", {
     attribution: 'données © <a href="//osm.org/copyright">OpenStreetMap</a>/ODbL - rendu <a href="//openstreetmap.fr">OSM France</a>'
 }).addTo(map);
 
-// On charge villes.json
 fetch("villes.json")
     .then(data => data.json())
     .then(villes => {
-        // On boucle sur les villes
         for(let [ville, contenu] of Object.entries(villes)){
             let coords = [contenu.lat, contenu.lon];
             
-            // On charge l'icône du marqueur
             let icone = L.icon({
                 iconUrl: "../images/pin.png",
                 iconSize: [25,41],
@@ -31,7 +27,6 @@ fetch("villes.json")
                 popupAnchor: [0, -41]
             });
             
-            // On crée le marqueur pour chaque ville
             let marker = L.marker(coords, {
                 icon: icone
             });
@@ -48,22 +43,18 @@ fetch("villes.json")
             marker.bindPopup(popup);
             limites.push(coords);
 
-            // On ajoute le marqueur au cluster
             markers.addLayer(marker);
         }
 
-        // On ajoute les clusters à la carte
         map.addLayer(markers);
 
         map.fitBounds(limites);
     });
 
-// Fonction pour charger les données de l'API
 function chargerInfoApi(commune) {
     const infoPanel = document.getElementById("info-panel");
     const resultatsDiv = document.getElementById("resultats");
     
-    // Afficher le panneau
     infoPanel.classList.remove("hidden");
     resultatsDiv.innerHTML = "<p class='loading'>Chargement des données...</p>";
 
@@ -89,7 +80,6 @@ function afficherResultats(resultats, commune) {
                         <p class='result-count'>${resultats.length} paramètre(s) analysé(s)</p>
                      </div>`;
 
-    // Grouper par paramètre
     const parGroupe = {};
     resultats.forEach(r => {
         if (!parGroupe[r.libelle_parametre]) {
@@ -98,7 +88,6 @@ function afficherResultats(resultats, commune) {
         parGroupe[r.libelle_parametre].push(r);
     });
 
-    // Afficher les résultats groupés
     Object.entries(parGroupe).forEach(([parametre, donnees]) => {
         const resultDiv = document.createElement("div");
         resultDiv.className = "result-item";
@@ -120,7 +109,6 @@ function afficherResultats(resultats, commune) {
     });
 }
 
-// Fermer le panneau d'informations
 document.addEventListener("DOMContentLoaded", () => {
     const closeBtn = document.getElementById("close-btn");
     if (closeBtn) {
