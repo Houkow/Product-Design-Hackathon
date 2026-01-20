@@ -60,19 +60,25 @@
         </ul>
     </section>
 
-    <script src="js/leaflet.js" defer></script>
-    <script src="js/leaflet.markercluster.js" defer></script>
-    <script src="js/scripts.js" defer></script>
-
-    <script>
-        function toggleMenu() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
+    <script src="js/leaflet.js"></script>
+    <script src="js/leaflet.markercluster.js"></script>
+    <div class="container">
+        <header>
+            <h1>REGARDER LES RESULATS EN FRANCE</h1>
+            <p>Cliquez sur une commune pour voir les informations de la commune</p>
+        </header>
+        
+        <main>
+            <div id="map"></div>
             
-            mobileMenu.classList.toggle('active');
-            menuIcon.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
-        }
-    </script>
+            <aside id="info-panel" class="info-panel hidden">
+                <button id="close-btn" class="close-btn">&times;</button>
+                <div id="resultats"></div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/scripts.js"></script>
 </body>
 </html>
 
