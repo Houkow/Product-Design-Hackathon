@@ -96,10 +96,17 @@ villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
         ? "La ville a une piste cyclable."
         : "Pas de piste cyclable trouvée.";
 
-    // api eau
-    
- 
-   
+      // api eau
+      const urlEau = `https://hubeau.eaufrance.fr/api/v1/qualite_eau_potable/resultats_dis?code_commune=${info.code_commune}&fields=conclusion_conformite_prelevement&size=20`;
+
+      return fetch(urlEau, {
+        headers: {
+          "accept": "application/json"
+        }
+      })
+      .then(result => result.json())
+      .then(data => {
+        const qualité = data.data[0].conclusion_conformite_prelevement;
 
     panel.innerHTML = `
         <div class="panel-header">
@@ -123,19 +130,17 @@ villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
             </div>
             <p class="description">${info.description}</p>
             <p class="cyclable">${cyclableMessage}</p>
+            <p> ${qualité}</p>
         </div>
         
         
     `;
     
       });
-
-
-    
-    
-     map.flyTo([info.lat, info.lon], 12, {
+    })
+    .then(() => {
+      map.flyTo([info.lat, info.lon], 12, {
         duration: 1.5
-        
+      });
     });
-
 }
