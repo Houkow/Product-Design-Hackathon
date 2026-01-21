@@ -89,14 +89,16 @@ function chargerInfoApi(ville) {
         document.body.appendChild(panel);
     }
 
-    // utilisation
-    villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
-      .then(result => {
-        const cyclableMessage = result
-            ? "La ville a une piste cyclable."
-            : "Pas de piste cyclable trouvée.";
-    
+// utilisation
+villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
+  .then(result => {
+    const cyclableMessage = result
+        ? "La ville a une piste cyclable."
+        : "Pas de piste cyclable trouvée.";
 
+    // api eau
+    
+ 
    
 
     panel.innerHTML = `
@@ -123,7 +125,9 @@ function chargerInfoApi(ville) {
             <p class="cyclable">${cyclableMessage}</p>
         </div>
         
+        
     `;
+    
       });
 
 
