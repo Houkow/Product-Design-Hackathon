@@ -109,40 +109,47 @@ villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
       .then(result => result.json())
       .then(data => {
         const qualité = data.data[0].conclusion_conformite_prelevement;
+// api projets environnement
+          const urlProjets = `https://www.projets-environnement.gouv.fr/api/records/1.0/search?dataset=projets-environnement-diffusion&q=${ville}&rows=100`;
+          
+          return fetch(urlProjets, {
+            headers: {
+              "accept": "application/json"
+            }
+          })
+          .then(result => result.json())
+          .then(dataProjets => {
+            const nbProjets = dataProjets.nhits || 0;
+            let projetsHTML = '';
+            
+            if (dataProjets.records && dataProjets.records.length > 0) {
+              projetsHTML = '<ul class="projets-list">';
+              dataProjets.records.forEach(projet => {
+                const titre = projet.fields.dc_title || 'Projet sans titre';
+                projetsHTML += `<li>${titre}</li>`;
+              });
+              projetsHTML += '</ul>';
+            }
 
-    panel.innerHTML = `
-        <div class="panel-header">
-            <h2>${ville}</h2>
-        </div>
-        <div class="panel-content">
-            <div alt="${ville}">
-            <div class="info-grid">
-                <div class="info-item">
-                    <strong>Code commune:</strong>
-                    <span>${info.code_commune}</span>
-                </div>
-                <div class="info-item">
-                    <strong>Latitude:</strong>
-                    <span>${info.lat}</span>
-                </div>
-                <div class="info-item">
-                    <strong>Longitude:</strong>
-                    <span>${info.lon}</span>
-                </div>
-            </div>
-            <p class="description">${info.description}</p>
-            <p class="cyclable">${cyclableMessage}</p>
-            <p> ${qualité}</p>
-        </div>
-        
-        
-    `;
-    
+            panel.innerHTML = `
+              <div class="panel-header">
+                <h2>${ville}</h2>
+              </div>
+              <p>${info.description}</p>
+              <p>Code INSEE: ${info.code_commune}</p>
+              </br>
+              <p class="cyclable">${cyclableMessage}</p>
+              <p>${qualité}</p>
+              </br>
+              <p><strong>Projets environnementaux : ${nbProjets}</strong></p>
+              ${projetsHTML}
+            `;
+          });
+        });
+      })
+      .then(() => {
+        map.flyTo([info.lat, info.lon], 12, {
+          duration: 1.5
+        });
       });
-    })
-    .then(() => {
-      map.flyTo([info.lat, info.lon], 12, {
-        duration: 1.5
-      });
-    });
 }
