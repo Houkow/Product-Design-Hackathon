@@ -1,5 +1,5 @@
 {
-   "PARIS": {"lat": 48.8566, "lon": 2.3522, "code_commune": "75056", "description": "Paris est la capitale de la France et une collectivité à statut particulier.", "image": "paris.webp"},
+   "PARIS": {"lat": 48.8566, "lon": 2.3522, "code_commune": "75108", "description": "Paris est la capitale de la France et une collectivité à statut particulier.", "image": "paris.webp"},
     "MARSEILLE": {"lat": 43.2965, "lon": 5.3698, "code_commune": "13055", "description": "Marseille est la deuxième plus grande ville de France, située sur la Méditerranée.", "image": "default.webp"},
     "LYON": {"lat": 45.7640, "lon": 4.8357, "code_commune": "69123", "description": "Lyon est la troisième plus grande ville de France, au confluent du Rhône et de la Saône.", "image": "default.webp"},
     "TOULOUSE": {"lat": 43.6047, "lon": 1.4422, "code_commune": "31555", "description": "Toulouse est la quatrième plus grande ville de France, capitale de la région Occitanie.", "image": "default.webp"},
@@ -123,7 +123,17 @@
     "RIBEAUVILLE": {"lat": 48.1953, "lon": 7.3191, "code_commune": "68269", "description": "Ribeauvillé est une commune française du Haut-Rhin, célèbre pour ses vignobles.", "image": "default.webp"},
     "LABAROCHE":{"lat":48.1106,"lon":7.1933,"code_commune":"68171","description":"Labaroche est une commune française du Haut-Rhin, située dans le massif des Vosges.","image":"default.webp"},
     "ZELLENBERG":{"lat":48.1662,"lon":7.3006,"code_commune":"68385","description":"Zellenberg est une commune française du Haut-Rhin, située sur la route des vins d’Alsace.","image":"default.webp"},
-    "MULHAUSEN":{"lat":48.882434,"lon":7.551306,"code_commune":"67307","description":"Mulhausen est une commune française du Bas-Rhin, située en région Grand Est.","image":"default.webp"}
+    "MULHAUSEN":{"lat":48.882434,"lon":7.551306,"code_commune":"67307","description":"Mulhausen est une commune française du Bas-Rhin, située en région Grand Est.","image":"default.webp"},
+    "LIMERSHEIM":{"lat":48.45614,"lon":7.64299,"code_commune":"67248","description":"Limersheim est une commune française du Bas-Rhin, située à l’est de Nordhouse, en région Grand Est.","image":"default.webp"}
+
+
+
+
+
+
+
+
+
 
 
 
