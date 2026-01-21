@@ -95,7 +95,7 @@ function chargerInfoApi(ville) {
 villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
   .then(result => {
     const cyclableMessage = result
-        ? "La ville a une piste cyclable."
+        ? "La ville dispose de piste cyclable."
         : "Pas de piste cyclable trouvée.";
 
       // api eau
@@ -139,6 +139,7 @@ villeAPisteCyclable("js/france-20260112.geojson", info.code_commune)
               <p>Code INSEE: ${info.code_commune}</p>
               </br>
               <p class="cyclable">${cyclableMessage}</p>
+              </br>
               <p>${qualité}</p>
               </br>
               <p><strong>Projets environnementaux : ${nbProjets}</strong></p>
