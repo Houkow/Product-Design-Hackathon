@@ -82,11 +82,13 @@ function chargerInfoApi(ville) {
     const info = window.villesData[ville];
     
     let panel = document.getElementById('ville-panel');
+    let section = document.getElementsByClassName('news')[0];
+
     if (!panel) {
         panel = document.createElement('div');
         panel.id = 'ville-panel';
         panel.className = 'ville-panel';
-        document.body.appendChild(panel);
+        section.appendChild(panel)
     }
 
 // utilisation

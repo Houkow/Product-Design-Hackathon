@@ -47,12 +47,9 @@ main {
     height: 100%;
     border: none;
     background: #f0f0f0;
-    border-radius: 20%;
-    margin-bottom: 10rem;
+    border-radius: 10%;
 }
-#map:hover {
-    transition: 1s ease;
-}
+
 .popup {
     display: flex;
     align-items: center;
@@ -110,7 +107,18 @@ font-size: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-
+.all {
+    display: flex;
+    margin-top: 10px;
+    margin-right: 10px;
+    flex-direction: row;
+    margin-left: 5px;
+    margin-bottom: 10%;
+}
+.news {
+    width: 30%;
+    flex-direction: row;
+}
 
 #credits {
     background-color: #f9fafb;
@@ -154,7 +162,7 @@ html {
     height: auto;
     border-radius: 50%;
     margin-top: 55px ;
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
     
  }
  .image:hover {
@@ -216,18 +224,4 @@ select {
   background-color:#ffffff;
   border-radius: 10px;
 }
-.arrow {
-    position: absolute;
-    right: 25%;
-    bottom: 90px;
-    transform: rotate(32deg);
-    height: 130px;
 
-}
-.arrow2 {
-    position: absolute;
-    left: 25%;
-    bottom: 90px;
-    height: 130px;
-    transform: scaleX(-1);
-}
