@@ -116,8 +116,11 @@ font-size: 2rem;
     margin-bottom: 10%;
 }
 .news {
-    width: 30%;
+    width: 25%;
     flex-direction: row;
+    padding-right: 10px;
+    border-radius: 10px;
+    
 }
 
 #credits {
@@ -196,13 +199,9 @@ html {
     position: absolute;
     left: 0;
     margin-left: 2.5rem;
+    height: 25%;
 }
 
-#infos1:hover {
-    transform: scale(1.1, 1.1);
-    transition: 1s ease-in-out;
-    background-color: #16a34a;
-}
 .logo1{
     font-size: 2rem;
     color: #111827;
@@ -225,3 +224,9 @@ select {
   border-radius: 10px;
 }
 
+.writing {
+   position: absolute;
+   left: 0%;
+   margin-bottom: 330px;
+   padding-left: 60px;
+}
