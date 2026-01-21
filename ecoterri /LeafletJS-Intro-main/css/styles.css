@@ -50,7 +50,9 @@ main {
     border-radius: 20%;
     margin-bottom: 10rem;
 }
-
+#map:hover {
+    transition: 1s ease;
+}
 .popup {
     display: flex;
     align-items: center;
